@@ -1,0 +1,250 @@
+:root {
+    --primary: #2563eb;
+    --bg: #f8fafc;
+    --text: #1e293b;
+    --border: #e2e8f0;
+}
+
+* { 
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/*alert*/
+#alert-message {
+    text-align: center;
+    padding: 16px;
+    margin: 5px;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.alert-info {
+    background-color: #2563eb;
+}
+
+.alert-danger {
+    background-color: #A52A2A;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    padding: 16px;
+    line-height: 1.5;
+}
+
+.app-container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+h2 { 
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.task-form {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+label { 
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    -webkit-appearance: none; 
+}
+
+.btn-add, .btn-reset {
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-add {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+.btn-reset {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+
+.modal-content {
+    background: #fff;
+    width: 100%;
+    max-width: 500px;
+    padding: 24px;
+    border-radius: 20px 20px 0 0;
+    text-align: center;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from { 
+        transform: translateY(100%); 
+    }
+
+    to { 
+        transform: translateY(0); 
+    }
+}
+
+.modal-content h3 {
+    font-size: 1.25rem;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.modal-content p {
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-action {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-finish {
+    background-color: #22c55e;
+    color: white;
+}
+
+.btn-delete-modal {
+    background-color: #ef4444;
+    color: white;
+}
+
+.btn-cancel {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+.btn-action:active {
+    opacity: 0.8;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+@media (max-width: 480px) {
+    thead {
+        display: none;
+    }
+    
+    tr {
+        display: block;
+        background: #fff;
+        margin-bottom: 12px;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px inset #f1f5f9;
+        text-align: right;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #64748b;
+        text-align: left;
+    }
+
+    td:last-child {
+        border-bottom: none;
+    }
+}
+
+@media (min-width: 481px) {
+
+    table { 
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    th, td { 
+        padding: 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--border); 
+    }
+
+    th { 
+        background: #f1f5f9;
+        color: #64748b;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+    }
+}
+
+.badge {
+    background: #dcfce7;
+    color: #166534;
+    padding: 4px 8px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+}
